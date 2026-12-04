@@ -1,0 +1,114 @@
+{
+  "_readme": "Page wording in English. To add Spanish, copy this file to content/es.json and translate the values (keep the keys). Words in {braces} are filled in from site.config.json.",
+  "code": "en",
+  "short": "EN",
+  "htmlLang": "en-US",
+
+  "meta": {
+    "title": "Tax Preparer in Allentown, PA | {name}",
+    "description": "Individual and business tax preparation in Allentown and the Lehigh Valley, plus remote filing anywhere in the US. ITIN help and tax planning. Call {phone} to book."
+  },
+
+  "nav": { "services": "Services", "how": "How it works", "about": "About", "faq": "FAQ", "contact": "Contact", "skip": "Skip to booking form" },
+
+  "hero": {
+    "eyebrow": "{city}, {state} · and remote nationwide",
+    "title": "Tax preparation in Allentown, handled with care.",
+    "lede": "Individual and business returns, ITIN help, and tax planning. Meet in person in the Lehigh Valley, or send your documents from anywhere in the US.",
+    "call": "Call {phone}",
+    "text": "Text us"
+  },
+
+  "form": {
+    "title": "Book your tax appointment",
+    "titleBottom": "Ready when you are",
+    "intro": "Send this and we'll call or text to set a time.",
+    "name": "Your name",
+    "phone": "Phone",
+    "email": "Email",
+    "returnType": "Type of return",
+    "returnOptions": ["Individual / family", "Self-employed or business", "ITIN application", "Tax planning or a question", "Not sure yet"],
+    "choose": "Choose one",
+    "contactTime": "Best time to reach you",
+    "timeOptions": ["Morning", "Afternoon", "Evening", "Any time"],
+    "submit": "Request my appointment",
+    "privacy": "We only use this to contact you about your appointment."
+  },
+
+  "services": {
+    "kicker": "Services",
+    "title": "What we can help with",
+    "intro": "You'll know the price before any work begins.",
+    "quote": "Call for a quote",
+    "from": "From"
+  },
+
+  "how": {
+    "kicker": "How it works",
+    "title": "Three steps, in person or from home",
+    "steps": [
+      { "title": "Book a time", "body": "Call, text, or send the form. We'll reach out at the time that suits you." },
+      { "title": "Share your documents", "body": "Bring them to your appointment in {city}, or send them from home. We'll tell you what to bring and how to send it securely." },
+      { "title": "Review and file", "body": "We walk through your return with you and answer your questions. Nothing is filed until you approve it." }
+    ],
+    "inPerson": "In person in the Lehigh Valley",
+    "remote": "Remote anywhere in the US"
+  },
+
+  "about": {
+    "kicker": "About",
+    "title": "Meet {preparer}",
+    "paras": [
+      "{preparer} prepares individual and business tax returns for clients in {city} and across the Lehigh Valley, and works with remote clients anywhere in the US.",
+      "He holds an IRS Preparer Tax Identification Number (PTIN), which every paid tax preparer is required to have. When you work with {name}, the person who prepares your return is the person who answers your questions."
+    ],
+    "badge": "IRS PTIN holder"
+  },
+
+  "reviews": {
+    "kicker": "Reviews",
+    "title": "What clients say",
+    "empty": "We're a new practice and are just starting to collect reviews. We'd rather show you real ones than make any up.",
+    "cta": "Worked with us? Leave a review on Google"
+  },
+
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Common questions",
+    "items": [
+      { "q": "Are you a CPA?", "a": "No. {preparer} is a tax preparer with an IRS Preparer Tax Identification Number (PTIN). If your situation calls for a CPA or an attorney, we'll tell you." },
+      { "q": "What should I bring?", "a": "A photo ID; Social Security cards or ITINs for everyone on the return; your W-2s and 1099s; last year's return if you have it; and any forms for mortgage interest, tuition, or childcare costs. Bring your bank details if you want direct deposit. Not sure? Call and we'll go through it with you." },
+      { "q": "Can I do everything remotely?", "a": "Yes, from anywhere in the US. You send your documents, we go over your return by phone or video, and you approve it before anything is filed." },
+      { "q": "How much does it cost?", "a": "It depends on your return. We'll tell you the price before we start, so there are no surprises." },
+      { "q": "Can you help me get an ITIN?", "a": "Yes. We help you prepare Form W-7 and explain which identity documents you'll need to send with it." },
+      { "q": "When will I get my refund?", "a": "Refund timing is set by the IRS and your state, not by us. The IRS says most e-filed returns with direct deposit are processed within 21 days. We can't promise any refund amount, but we'll make sure your return is accurate." }
+    ]
+  },
+
+  "contact": {
+    "kicker": "Contact",
+    "title": "Get in touch",
+    "phone": "Phone",
+    "textNote": "Calls and texts welcome",
+    "email": "Email",
+    "location": "Location",
+    "byAppointment": "{city}, {state} · by appointment",
+    "remoteNote": "Remote clients welcome anywhere in the US",
+    "hours": "Hours",
+    "languages": "Languages",
+    "mapTitle": "Map of {where}"
+  },
+
+  "mobileBar": { "call": "Call", "book": "Book appointment" },
+
+  "footer": {
+    "disclaimer": "{name} is a tax preparation service. {preparer} is an IRS PTIN holder and is not a CPA or attorney.",
+    "rights": "All rights reserved."
+  },
+
+  "thanks": {
+    "title": "Thanks, we got your request",
+    "body": "We'll call or text you at the time you picked to set up your appointment. Need us sooner?",
+    "back": "Back to the home page"
+  }
+}
