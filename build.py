@@ -8,6 +8,7 @@ and writes plain HTML. Standard library only; works on Python 3.8+.
 """
 import html
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -26,6 +27,16 @@ CFG = load(ROOT / "site.config.json")
 B = CFG["business"]
 SITE = CFG["site"]
 DEFAULT_LANG = SITE.get("defaultLanguage", "en")
+
+# For previews hosted in a sub-folder (GitHub Pages): BASE_PATH=/golden-ledger-tax PREVIEW=1 python3 build.py
+BASE = os.environ.get("BASE_PATH", "").rstrip("/")
+PREVIEW = os.environ.get("PREVIEW") == "1"
+PREVIEW_ATTR = ' data-preview="1"' if PREVIEW else ""
+
+
+def href(path):
+    """Link inside the site (adds BASE_PATH when set)."""
+    return BASE + path
 
 
 def esc(s):
@@ -89,7 +100,7 @@ def booking_form(c, placement):
     uid = placement
     ret = "".join("<option>{}</option>".format(esc(o)) for o in f["returnOptions"])
     times = "".join("<option>{}</option>".format(esc(o)) for o in f["timeOptions"])
-    action = lang_path(c["code"]) + "thanks/"
+    action = href(lang_path(c["code"]) + "thanks/")
     return """
 <form class="book" name="booking" method="POST" action="{action}" data-netlify="true" netlify-honeypot="company" id="book-{uid}">
   <input type="hidden" name="form-name" value="booking">
@@ -126,7 +137,7 @@ def lang_toggle(langs, current):
             links.append('<span aria-current="true">{}</span>'.format(esc(c["short"])))
         else:
             links.append('<a href="{}" hreflang="{}" lang="{}">{}</a>'.format(
-                lang_path(c["code"]), c["code"], c["code"], esc(c["short"])))
+                href(lang_path(c["code"])), c["code"], c["code"], esc(c["short"])))
     return '<nav class="langs" aria-label="Language">{}</nav>'.format(" ".join(links))
 
 
@@ -176,6 +187,8 @@ def schema(c, faq_items):
 
 
 def head(c, langs, title, description, path, extra=""):
+    if PREVIEW and "noindex" not in extra:
+        extra += '<meta name="robots" content="noindex">'
     alts = "".join('<link rel="alternate" hreflang="{}" href="{}">'.format(
         x["code"], SITE["url"].rstrip("/") + lang_path(x["code"])) for x in langs) if len(langs) > 1 else ""
     return """<!doctype html>
@@ -192,18 +205,18 @@ def head(c, langs, title, description, path, extra=""):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
 <meta name="theme-color" content="#123B2E">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{base}/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Public+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="{base}/styles.css">
 {extra}
 <!-- Tracking tags: paste them into tracking/head.html, not here. -->
 {tracking}
 </head>""".format(
         htmllang=esc(c["htmlLang"]), title=esc(title), desc=esc(description),
         canon=esc(SITE["url"].rstrip("/") + path), alts=alts, extra=extra,
-        tracking=read_partial("head.html"),
+        tracking=read_partial("head.html"), base=BASE,
     )
 
 
@@ -240,7 +253,7 @@ def header(c, langs, home_links=True):
       <a class="header-call" href="{tel}" data-track="call_click">{phone}</a>
     </div>
   </div>
-</header>""".format(skip=t(n["skip"]), logo=logo(lang_path(c["code"])), nav=nav, langs=lang_toggle(langs, c["code"]),
+</header>""".format(skip=t(n["skip"]), logo=logo(href(lang_path(c["code"]))), nav=nav, langs=lang_toggle(langs, c["code"]),
                      tel=TEL, phone=esc(B["phone"]))
 
 
@@ -306,7 +319,7 @@ def home(c, langs):
     area = ", ".join(B["serviceArea"])
 
     body = """
-<body>
+<body{preview}>
 {tracking_body}
 {header}
 <main>
@@ -397,11 +410,11 @@ def home(c, langs):
   <a class="btn btn--ink" href="{tel}" data-track="call_click">{mb_call}</a>
   <a class="btn btn--brass" href="#book-top">{mb_book}</a>
 </div>
-<script src="/main.js" defer></script>
+<script src="{base}/main.js" defer></script>
 </body>
 </html>
 """.format(
-        tracking_body=read_partial("body-start.html"),
+        tracking_body=read_partial("body-start.html"), base=BASE, preview=PREVIEW_ATTR,
         header=header(c, langs),
         eyebrow=t(h["eyebrow"]), h_title=t(h["title"]), lede=t(h["lede"]),
         tel=TEL, call=t(h["call"]), text_btn=text_btn, phone=esc(B["phone"]),
@@ -432,7 +445,7 @@ def thanks(c, langs):
     path = lang_path(c["code"]) + "thanks/"
     return head(c, langs, fill(th["title"]) + " | " + B["name"], fill(th["body"]), path,
                 '<meta name="robots" content="noindex">') + """
-<body class="thanks-page">
+<body class="thanks-page"{preview}>
 {tracking_body}
 {header}
 <main class="section">
@@ -446,12 +459,12 @@ def thanks(c, langs):
 {footer}
 <!-- Ad conversion tracking: this page loads only after a form is sent, so use its URL (/thanks/) as your conversion goal. -->
 {conversion}
-<script src="/main.js" defer></script>
+<script src="{base}/main.js" defer></script>
 </body>
 </html>
 """.format(tracking_body=read_partial("body-start.html"), header=header(c, langs, home_links=False),
            title=t(th["title"]), body=t(th["body"]), tel=TEL, call=t(c["hero"]["call"]),
-           home=lang_path(c["code"]), back=t(th["back"]), footer=footer(c),
+           home=href(lang_path(c["code"])), base=BASE, preview=PREVIEW_ATTR, back=t(th["back"]), footer=footer(c),
            conversion=read_partial("thanks-conversion.html"))
 
 

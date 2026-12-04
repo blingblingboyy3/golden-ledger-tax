@@ -9,7 +9,13 @@
   });
   document.addEventListener("submit", function (e) {
     var form = e.target.closest("form.book");
-    if (form) send("form_submit", { placement: (form.elements.placement || {}).value });
+    if (!form) return;
+    send("form_submit", { placement: (form.elements.placement || {}).value });
+    // Preview builds (GitHub Pages) can't receive forms: show the thank-you page, send nothing.
+    if (document.body.hasAttribute("data-preview")) {
+      e.preventDefault();
+      window.location.href = form.getAttribute("action");
+    }
   });
   function send(name, params) {
     params = params || {};
