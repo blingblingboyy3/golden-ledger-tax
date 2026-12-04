@@ -1,0 +1,62 @@
+{
+  "_readme": "Edit this file to change business details. Run `python3 build.py` (or push to GitHub) to rebuild. Text fields written as {\"en\": \"...\"} can get an \"es\" version later.",
+
+  "business": {
+    "name": "Golden Ledger Tax",
+    "preparerName": "Juan Molina",
+    "preparerPhoto": "",
+    "phone": "484-505-6059",
+    "acceptsTexts": true,
+    "email": "",
+
+    "address": {
+      "street": "",
+      "city": "",
+      "state": "",
+      "zip": ""
+    },
+    "showStreetAddress": false,
+
+    "publicCity": "Allentown",
+    "publicState": "PA",
+    "serviceArea": ["Allentown", "Bethlehem", "Easton", "Whitehall", "Emmaus", "the Lehigh Valley"],
+    "remoteNationwide": true,
+
+    "hours": { "en": "By appointment" },
+    "languagesSpoken": ["English"],
+    "googleReviewUrl": ""
+  },
+
+  "services": [
+    {
+      "name": { "en": "Individual tax returns" },
+      "description": { "en": "Federal and state returns for individuals and families: W-2 income, dependents, education costs, and more." },
+      "startingPrice": ""
+    },
+    {
+      "name": { "en": "Business tax returns" },
+      "description": { "en": "For self-employed workers, gig and contract workers, and small businesses." },
+      "startingPrice": ""
+    },
+    {
+      "name": { "en": "ITIN assistance" },
+      "description": { "en": "Help preparing your Form W-7 application and gathering the documents it needs." },
+      "startingPrice": ""
+    },
+    {
+      "name": { "en": "Tax planning and consultation" },
+      "description": { "en": "New job, side business, or a big change coming? Sit down with us and plan ahead." },
+      "startingPrice": ""
+    },
+    {
+      "name": { "en": "Credits and deductions review" },
+      "description": { "en": "We go through your situation to find the credits and deductions you qualify for." },
+      "startingPrice": ""
+    }
+  ],
+
+  "site": {
+    "url": "https://golden-ledger-tax.netlify.app",
+    "defaultLanguage": "en"
+  }
+}
