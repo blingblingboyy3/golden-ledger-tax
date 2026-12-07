@@ -11,8 +11,8 @@ plain HTML in `dist/`.
 | Name, phone, email, address, hours, languages, services and prices | `site.config.json` |
 | Page wording (headlines, FAQ, about text, form labels) | `content/en.json` |
 | Colors and layout | `public/styles.css` |
-| Google Analytics / Google Ads / Meta Pixel tags | `tracking/head.html` |
-| Ad conversion tag (fires only after a form is sent) | `tracking/thanks-conversion.html` |
+| Google Analytics / Google Ads / Meta Pixel IDs | `site.config.json` → `tracking` (see DEPLOY.md step 4) |
+| Any other tracking tag (Bing, call tracking) | `tracking/head.html` |
 
 Common changes in `site.config.json`:
 

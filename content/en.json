@@ -3,14 +3,18 @@
   "code": "en",
   "short": "EN",
   "htmlLang": "en-US",
-
   "meta": {
     "title": "Tax Preparer in Allentown, PA | {name}",
     "description": "Individual and business tax preparation in Allentown and the Lehigh Valley, plus remote filing anywhere in the US. ITIN help and tax planning. Call {phone} to book."
   },
-
-  "nav": { "services": "Services", "how": "How it works", "about": "About", "faq": "FAQ", "contact": "Contact", "skip": "Skip to booking form" },
-
+  "nav": {
+    "services": "Services",
+    "how": "How it works",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "skip": "Skip to booking form"
+  },
   "hero": {
     "eyebrow": "{city}, {state} · and remote nationwide",
     "title": "Tax preparation in Allentown, handled with care.",
@@ -18,7 +22,6 @@
     "call": "Call {phone}",
     "text": "Text us"
   },
-
   "form": {
     "title": "Book your tax appointment",
     "titleBottom": "Ready when you are",
@@ -27,14 +30,24 @@
     "phone": "Phone",
     "email": "Email",
     "returnType": "Type of return",
-    "returnOptions": ["Individual / family", "Self-employed or business", "ITIN application", "Tax planning or a question", "Not sure yet"],
+    "returnOptions": [
+      "Individual / family",
+      "Self-employed or business",
+      "ITIN application",
+      "Tax planning or a question",
+      "Not sure yet"
+    ],
     "choose": "Choose one",
     "contactTime": "Best time to reach you",
-    "timeOptions": ["Morning", "Afternoon", "Evening", "Any time"],
+    "timeOptions": [
+      "Morning",
+      "Afternoon",
+      "Evening",
+      "Any time"
+    ],
     "submit": "Request my appointment",
     "privacy": "We only use this to contact you about your appointment."
   },
-
   "services": {
     "kicker": "Services",
     "title": "What we can help with",
@@ -42,19 +55,26 @@
     "quote": "Call for a quote",
     "from": "From"
   },
-
   "how": {
     "kicker": "How it works",
     "title": "Three steps, in person or from home",
     "steps": [
-      { "title": "Book a time", "body": "Call, text, or send the form. We'll reach out at the time that suits you." },
-      { "title": "Share your documents", "body": "Bring them to your appointment in {city}, or send them from home. We'll tell you what to bring and how to send it securely." },
-      { "title": "Review and file", "body": "We walk through your return with you and answer your questions. Nothing is filed until you approve it." }
+      {
+        "title": "Book a time",
+        "body": "Call, text, or send the form. We'll reach out at the time that suits you."
+      },
+      {
+        "title": "Share your documents",
+        "body": "Bring them to your appointment in {city}, or send them from home. We'll tell you what to bring and how to send it securely."
+      },
+      {
+        "title": "Review and file",
+        "body": "We walk through your return with you and answer your questions. Nothing is filed until you approve it."
+      }
     ],
     "inPerson": "In person in the Lehigh Valley",
     "remote": "Remote anywhere in the US"
   },
-
   "about": {
     "kicker": "About",
     "title": "Meet {preparer}",
@@ -64,27 +84,42 @@
     ],
     "badge": "IRS PTIN holder"
   },
-
   "reviews": {
     "kicker": "Reviews",
     "title": "What clients say",
     "empty": "We're a new practice and are just starting to collect reviews. We'd rather show you real ones than make any up.",
     "cta": "Worked with us? Leave a review on Google"
   },
-
   "faq": {
     "kicker": "FAQ",
     "title": "Common questions",
     "items": [
-      { "q": "Are you a CPA?", "a": "No. {preparer} is a tax preparer with an IRS Preparer Tax Identification Number (PTIN). If your situation calls for a CPA or an attorney, we'll tell you." },
-      { "q": "What should I bring?", "a": "A photo ID; Social Security cards or ITINs for everyone on the return; your W-2s and 1099s; last year's return if you have it; and any forms for mortgage interest, tuition, or childcare costs. Bring your bank details if you want direct deposit. Not sure? Call and we'll go through it with you." },
-      { "q": "Can I do everything remotely?", "a": "Yes, from anywhere in the US. You send your documents, we go over your return by phone or video, and you approve it before anything is filed." },
-      { "q": "How much does it cost?", "a": "It depends on your return. We'll tell you the price before we start, so there are no surprises." },
-      { "q": "Can you help me get an ITIN?", "a": "Yes. We help you prepare Form W-7 and explain which identity documents you'll need to send with it." },
-      { "q": "When will I get my refund?", "a": "Refund timing is set by the IRS and your state, not by us. The IRS says most e-filed returns with direct deposit are processed within 21 days. We can't promise any refund amount, but we'll make sure your return is accurate." }
+      {
+        "q": "Are you a CPA?",
+        "a": "No. {preparer} is a tax preparer with an IRS Preparer Tax Identification Number (PTIN). If your situation calls for a CPA or an attorney, we'll tell you."
+      },
+      {
+        "q": "What should I bring?",
+        "a": "A photo ID; Social Security cards or ITINs for everyone on the return; your W-2s and 1099s; last year's return if you have it; and any forms for mortgage interest, tuition, or childcare costs. Bring your bank details if you want direct deposit. Not sure? Call and we'll go through it with you."
+      },
+      {
+        "q": "Can I do everything remotely?",
+        "a": "Yes, from anywhere in the US. You send your documents, we go over your return by phone or video, and you approve it before anything is filed."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "It depends on your return. We'll tell you the price before we start, so there are no surprises."
+      },
+      {
+        "q": "Can you help me get an ITIN?",
+        "a": "Yes. We help you prepare Form W-7 and explain which identity documents you'll need to send with it."
+      },
+      {
+        "q": "When will I get my refund?",
+        "a": "Refund timing is set by the IRS and your state, not by us. The IRS says most e-filed returns with direct deposit are processed within 21 days. We can't promise any refund amount, but we'll make sure your return is accurate."
+      }
     ]
   },
-
   "contact": {
     "kicker": "Contact",
     "title": "Get in touch",
@@ -98,17 +133,44 @@
     "languages": "Languages",
     "mapTitle": "Map of {where}"
   },
-
-  "mobileBar": { "call": "Call", "book": "Book appointment" },
-
+  "mobileBar": {
+    "call": "Call",
+    "book": "Book appointment"
+  },
   "footer": {
     "disclaimer": "{name} is a tax preparation service. {preparer} is an IRS PTIN holder and is not a CPA or attorney.",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "privacy": "Privacy"
   },
-
   "thanks": {
     "title": "Thanks, we got your request",
     "body": "We'll call or text you at the time you picked to set up your appointment. Need us sooner?",
     "back": "Back to the home page"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: {date}",
+    "sections": [
+      {
+        "h": "What we collect",
+        "p": "When you send the booking form, we receive your name, phone number, email, the type of return you need, and the best time to reach you. We also record which ad or website sent you to us, so we know which advertising works."
+      },
+      {
+        "h": "How we use it",
+        "p": "We use your information only to contact you about your appointment and to provide the services you ask for. We don't sell your information."
+      },
+      {
+        "h": "Analytics and advertising",
+        "p": "This site may use Google Analytics, Google Ads, and Meta (Facebook) tools, which use cookies to measure visits and how well our ads work. You can limit this through your browser settings, Google's Ad Settings (adssettings.google.com), and Facebook's ad preferences."
+      },
+      {
+        "h": "Your tax documents",
+        "p": "Documents you share for tax preparation are used only to prepare your return."
+      },
+      {
+        "h": "Contact",
+        "p": "Questions about this policy? Call {phone}."
+      }
+    ]
   }
 }

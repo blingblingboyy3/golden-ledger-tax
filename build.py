@@ -31,6 +31,18 @@ DEFAULT_LANG = SITE.get("defaultLanguage", "en")
 # For previews hosted in a sub-folder (GitHub Pages): BASE_PATH=/golden-ledger-tax PREVIEW=1 python3 build.py
 BASE = os.environ.get("BASE_PATH", "").rstrip("/")
 PREVIEW = os.environ.get("PREVIEW") == "1"
+TRK = CFG.get("tracking", {})
+_ID_RULES = {
+    "ga4MeasurementId": r"G-[A-Z0-9]+",
+    "googleAdsId": r"AW-[0-9]+",
+    "googleAdsFormLabel": r"[A-Za-z0-9_-]+",
+    "googleAdsCallLabel": r"[A-Za-z0-9_-]+",
+    "metaPixelId": r"[0-9]+",
+}
+for _k, _rule in _ID_RULES.items():
+    _v = TRK.get(_k, "")
+    if _v and not re.fullmatch(_rule, _v):
+        raise SystemExit("site.config.json tracking.{} looks wrong: {!r}".format(_k, _v))
 PREVIEW_ATTR = ' data-preview="1"' if PREVIEW else ""
 
 
@@ -106,6 +118,15 @@ def booking_form(c, placement):
   <input type="hidden" name="form-name" value="booking">
   <input type="hidden" name="placement" value="{uid}">
   <input type="hidden" name="language" value="{lang}">
+  <input type="hidden" name="utm_source" data-attr="utm_source">
+  <input type="hidden" name="utm_medium" data-attr="utm_medium">
+  <input type="hidden" name="utm_campaign" data-attr="utm_campaign">
+  <input type="hidden" name="utm_term" data-attr="utm_term">
+  <input type="hidden" name="utm_content" data-attr="utm_content">
+  <input type="hidden" name="gclid" data-attr="gclid">
+  <input type="hidden" name="fbclid" data-attr="fbclid">
+  <input type="hidden" name="landing_page" data-attr="landing_page">
+  <input type="hidden" name="referrer" data-attr="referrer">
   <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
   <h2 class="book__title">{title}</h2>
   <p class="book__intro">{intro}</p>
@@ -186,6 +207,34 @@ def schema(c, faq_items):
     return out
 
 
+def tracking_tags():
+    """Google tag (GA4 + Ads) and Meta Pixel, built from site.config.json. Off in preview builds."""
+    if PREVIEW:
+        return ""
+    ga4, ads, meta = TRK.get("ga4MeasurementId"), TRK.get("googleAdsId"), TRK.get("metaPixelId")
+    out = []
+    ids = [x for x in (ga4, ads) if x]
+    if ids:
+        out.append('<script async src="https://www.googletagmanager.com/gtag/js?id={}"></script>'.format(ids[0]))
+        out.append("<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
+                   "gtag('js',new Date());{}</script>".format("".join("gtag('config','{}');".format(i) for i in ids)))
+    if meta:
+        out.append("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?"
+                   "n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;"
+                   "n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
+                   "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',"
+                   "'https://connect.facebook.net/en_US/fbevents.js');"
+                   "fbq('init','" + meta + "');fbq('track','PageView');</script>")
+    conv = {}
+    if ads and TRK.get("googleAdsFormLabel"):
+        conv["form"] = ads + "/" + TRK["googleAdsFormLabel"]
+    if ads and TRK.get("googleAdsCallLabel"):
+        conv["call"] = ads + "/" + TRK["googleAdsCallLabel"]
+    conv["meta"] = bool(meta)
+    out.append("<script>window.GL_TRACK={};</script>".format(json.dumps(conv)))
+    return "\n".join(out)
+
+
 def head(c, langs, title, description, path, extra=""):
     if PREVIEW and "noindex" not in extra:
         extra += '<meta name="robots" content="noindex">'
@@ -211,12 +260,13 @@ def head(c, langs, title, description, path, extra=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Public+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="{base}/styles.css">
 {extra}
-<!-- Tracking tags: paste them into tracking/head.html, not here. -->
+{tags}
+<!-- Other tags: paste them into tracking/head.html. -->
 {tracking}
 </head>""".format(
         htmllang=esc(c["htmlLang"]), title=esc(title), desc=esc(description),
         canon=esc(SITE["url"].rstrip("/") + path), alts=alts, extra=extra,
-        tracking=read_partial("head.html"), base=BASE,
+        tags=tracking_tags(), tracking="" if PREVIEW else read_partial("head.html"), base=BASE,
     )
 
 
@@ -264,10 +314,11 @@ def footer(c):
   <div class="wrap">
     <p class="site-footer__name">{name}</p>
     <p>{disc}</p>
-    <p>&copy; {year} {name}. {rights}</p>
+    <p>&copy; {year} {name}. {rights} <a href="{privacy_href}">{privacy}</a></p>
   </div>
 </footer>""".format(name=esc(B["name"]), disc=t(f["disclaimer"]), year=datetime.date.today().year,
-                    rights=t(f["rights"]))
+                    rights=t(f["rights"]), privacy=t(f["privacy"]),
+                    privacy_href=href(lang_path(c["code"]) + "privacy/"))
 
 
 # ---------- pages ----------
@@ -445,7 +496,7 @@ def thanks(c, langs):
     path = lang_path(c["code"]) + "thanks/"
     return head(c, langs, fill(th["title"]) + " | " + B["name"], fill(th["body"]), path,
                 '<meta name="robots" content="noindex">') + """
-<body class="thanks-page"{preview}>
+<body class="thanks-page" data-page="thanks"{preview}>
 {tracking_body}
 {header}
 <main class="section">
@@ -465,7 +516,31 @@ def thanks(c, langs):
 """.format(tracking_body=read_partial("body-start.html"), header=header(c, langs, home_links=False),
            title=t(th["title"]), body=t(th["body"]), tel=TEL, call=t(c["hero"]["call"]),
            home=href(lang_path(c["code"])), base=BASE, preview=PREVIEW_ATTR, back=t(th["back"]), footer=footer(c),
-           conversion=read_partial("thanks-conversion.html"))
+           conversion="" if PREVIEW else read_partial("thanks-conversion.html"))
+
+
+def privacy(c, langs):
+    pv = c["privacy"]
+    import datetime
+    path = lang_path(c["code"]) + "privacy/"
+    secs = "".join("<h2>{}</h2><p>{}</p>".format(t(x["h"]), t(x["p"])) for x in pv["sections"])
+    return head(c, langs, fill(pv["title"]) + " | " + B["name"], fill(pv["title"]), path) + """
+<body class="thanks-page"{preview}>
+{header}
+<main class="section">
+  <div class="wrap wrap--narrow prose">
+    <h1>{title}</h1>
+    <p class="muted">{updated}</p>
+    {secs}
+  </div>
+</main>
+{footer}
+<script src="{base}/main.js" defer></script>
+</body>
+</html>
+""".format(preview=PREVIEW_ATTR, header=header(c, langs, home_links=False), title=t(pv["title"]),
+           updated=esc(fill(pv["updated"]).replace("{date}", datetime.date.today().strftime("%B %Y"))),
+           secs=secs, footer=footer(c), base=BASE)
 
 
 def main():
@@ -482,6 +557,8 @@ def main():
     for c in langs:
         base = DIST / lang_path(c["code"]).strip("/")
         (base / "thanks").mkdir(parents=True, exist_ok=True)
+        (base / "privacy").mkdir(parents=True, exist_ok=True)
+        (base / "privacy" / "index.html").write_text(privacy(c, langs), encoding="utf-8")
         (base / "index.html").write_text(home(c, langs), encoding="utf-8")
         (base / "thanks" / "index.html").write_text(thanks(c, langs), encoding="utf-8")
         urls.append(SITE["url"].rstrip("/") + lang_path(c["code"]))

@@ -55,6 +55,15 @@
     }
   ],
 
+  "tracking": {
+    "_readme": "Paste IDs from Google Analytics, Google Ads and Meta here. Leave blank to turn a tag off. See DEPLOY.md, step 4.",
+    "ga4MeasurementId": "",
+    "googleAdsId": "",
+    "googleAdsFormLabel": "",
+    "googleAdsCallLabel": "",
+    "metaPixelId": ""
+  },
+
   "site": {
     "url": "https://golden-ledger-tax.netlify.app",
     "defaultLanguage": "en"

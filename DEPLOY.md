@@ -62,15 +62,72 @@ Flagged submissions sit under Forms → Spam submissions, so check there now and
 
 ## 4. Analytics and ad tracking
 
-- Paste your GA4 / Google Ads / Meta Pixel base tags into `tracking/head.html`.
-- Paste conversion snippets (Google Ads conversion, Meta `Lead`) into
-  `tracking/thanks-conversion.html`. That file only goes on the thank-you
-  page, so each visit there is one lead. In Google Ads you can also simply set
-  a conversion on the URL `/thanks/`.
-- The page also sends `call_click`, `text_click` and `form_submit` events,
-  which you can mark as conversions in GA4 or Google Tag Manager.
+Tracking is already built in. You only paste IDs into `site.config.json`
+under `"tracking"`; there's no code to copy. Blank IDs mean that tag is off.
+The GitHub Pages preview never loads tags, so it can't pollute your data.
+
+### What gets tracked
+
+| What happens | Google Analytics | Google Ads | Meta |
+|---|---|---|---|
+| Tap on a call button | `call_click` | call conversion | `Contact` |
+| Tap on "Text us" | `text_click` | | |
+| Form sent, thank-you page shown | `generate_lead` | form conversion | `Lead` |
+
+A lead is counted once per form sent. Reloading the thank-you page or
+opening `/thanks/` directly doesn't count.
+
+Every booking in Netlify also shows where it came from: `utm_source`,
+`utm_medium`, `utm_campaign`, `utm_term` (the keyword), `gclid` (Google ad
+click), `fbclid` (Facebook click), the landing page, and the referring site.
+That source is remembered for 90 days, so someone who clicks an ad and comes
+back a week later to book still shows the ad.
+
+### Where to get each ID
+
+1. **GA4** (analytics.google.com): create a property and a Web data stream for
+   your site. Copy the **Measurement ID** (`G-XXXXXXX`) into `ga4MeasurementId`.
+2. **Google Ads** (ads.google.com): go to Goals → Conversions → New conversion
+   action → Website, choose to **set it up manually**, and create two actions:
+   - "Booking form" (category: Submit lead form; count: One)
+   - "Call button click" (category: Phone call lead; count: One)
+
+   Each one shows a tag snippet with `send_to: 'AW-123456789/AbC_dEfGh'`. The
+   `AW-123456789` part goes in `googleAdsId`. The part after the slash goes in
+   `googleAdsFormLabel` or `googleAdsCallLabel`.
+3. **Calls straight from the ad** (people who tap the number on the ad itself
+   never reach the site): in Google Ads, add a **call asset** and turn on
+   call reporting, then set a conversion for calls lasting **60 seconds or more**.
+   This lives entirely inside Google Ads, with nothing on the site.
+4. **Meta Pixel** (business.facebook.com → Events Manager): create a dataset/pixel
+   for the website and copy its numeric ID into `metaPixelId`.
+5. **Link GA4 and Google Ads** (GA4 → Admin → Google Ads links), and turn on
+   **auto-tagging** in Google Ads (Admin → Account settings) so `gclid` is
+   added to ad clicks.
 
 Commit and push after editing; Netlify rebuilds automatically.
+
+### Check it works (after the site is on Netlify)
+- **Google:** use Tag Assistant (tagassistant.google.com), open your site, tap
+  Call, and send a test booking. You should see `call_click`, the two
+  `conversion` events, and `generate_lead`.
+- **Meta:** use the Meta Pixel Helper browser extension, or Events Manager → Test events.
+- **Netlify:** open your test booking under Forms and check that the `utm_*`
+  fields filled in. Test with a link like
+  `https://YOUR-SITE/?utm_source=test&utm_campaign=check`.
+- Delete the test booking afterward. In Google Ads, a conversion shows as
+  "Recording" within about a day.
+
+### Ad links
+Google Ads adds `gclid` on its own when auto-tagging is on. For Meta and
+anything else, end your ad's link with UTM tags, for example:
+`?utm_source=facebook&utm_medium=paid&utm_campaign=itin-jan`
+
+### Privacy page
+The site has a privacy page at `/privacy/`, linked in the footer. Google
+Analytics, Google Ads, and Meta all require one. It's a plain-language
+starting point, not legal advice, so have someone review it if you have
+questions about what applies to you.
 
 ---
 
