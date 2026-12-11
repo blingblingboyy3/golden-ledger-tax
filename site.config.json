@@ -23,7 +23,7 @@
     "remoteNationwide": true,
 
     "hours": { "en": "Available 24/7 during tax season, by appointment" },
-    "languagesSpoken": ["English"],
+    "languagesSpoken": ["English", "Spanish"],
     "googleReviewUrl": ""
   },
 
@@ -45,7 +45,7 @@
     },
     {
       "name": { "en": "Tax planning and consultation" },
-      "description": { "en": "New job, side business, or a big change coming? Sit down with us and plan ahead." },
+      "description": { "en": "New job, side business, or a big change coming? Talk it through with us and plan ahead." },
       "startingPrice": ""
     },
     {

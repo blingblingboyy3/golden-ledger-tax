@@ -20,7 +20,7 @@ Common changes in `site.config.json`:
   Leave it `""` to show "Free quote".
 - **Show the street address and map pin:** fill in `address` and set
   `"showStreetAddress": true`. While it's `false`, the site shows
-  "Allentown, PA · by appointment" and a map of Allentown.
+  "Allentown, PA · remote appointments" and a map of Allentown.
 - **Add a photo of Juan:** put the image in `public/` (for example `public/juan.jpg`)
   and set `"preparerPhoto": "/juan.jpg"`.
 - **Reviews:** once there's a Google Business Profile, put its review link in
@@ -33,7 +33,7 @@ Common changes in `site.config.json`:
 1. Copy `content/en.json` to `content/es.json`.
 2. Change `"code": "es"`, `"short": "ES"`, `"htmlLang": "es-US"` and translate every value.
 3. In `site.config.json`, add `"es": "..."` next to each `"en": "..."` (service names,
-   descriptions, hours), and add `"Spanish"` to `languagesSpoken`.
+   descriptions, hours).
 
 The build then creates `/es/` with the EN | ES toggle in the header, the right
 `hreflang` tags, and a Spanish thank-you page. Nothing else to change.

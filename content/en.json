@@ -5,7 +5,7 @@
   "htmlLang": "en-US",
   "meta": {
     "title": "Tax Preparer in Allentown, PA | {name}",
-    "description": "Tax preparation in Allentown and the Lehigh Valley, or remote anywhere in the US. Individual, business, and ITIN help. Call {phone} for a free quote."
+    "description": "Remote tax preparation for Allentown, the Lehigh Valley, and the whole US. Individual, business, ITIN. English and Spanish. Free quotes: {phone}."
   },
   "nav": {
     "services": "Services",
@@ -18,7 +18,7 @@
   "hero": {
     "eyebrow": "{city}, {state} · and remote nationwide",
     "title": "Tax preparation in Allentown, handled with care.",
-    "lede": "Individual and business returns, ITIN help, and tax planning. Meet in person in the Lehigh Valley, or send your documents from anywhere in the US. Quotes are free.",
+    "lede": "Individual and business returns, ITIN help, and tax planning. Work with us from home, in English or Spanish, anywhere in the US. Quotes are free.",
     "call": "Call {phone}",
     "text": "Text us"
   },
@@ -58,7 +58,7 @@
   },
   "how": {
     "kicker": "How it works",
-    "title": "Three steps, in person or from home",
+    "title": "Three steps, all from home",
     "steps": [
       {
         "title": "Book a time",
@@ -66,21 +66,21 @@
       },
       {
         "title": "Share your documents",
-        "body": "Bring them to your appointment in {city}, or send them from home. We'll tell you what to bring and how to send it securely."
+        "body": "No office visit needed. We'll tell you what we need and how to send it securely."
       },
       {
         "title": "Review and file",
         "body": "We walk through your return with you and answer your questions. Nothing is filed until you approve it."
       }
     ],
-    "inPerson": "In person in the Lehigh Valley",
+    "local": "Based in {city}, {state}",
     "remote": "Remote anywhere in the US"
   },
   "about": {
     "kicker": "About",
     "title": "Meet {preparer}",
     "paras": [
-      "{preparer} prepares individual and business tax returns for clients in {city} and across the Lehigh Valley, and works with remote clients anywhere in the US.",
+      "{preparer} prepares individual and business tax returns for clients in {city}, across the Lehigh Valley, and anywhere in the US, all remotely. He has 3 years of experience and works in English and Spanish.",
       "He holds an IRS Preparer Tax Identification Number (PTIN), which every paid tax preparer is required to have. When you work with {name}, the person who prepares your return is the person who answers your questions."
     ],
     "badge": "IRS PTIN holder"
@@ -100,12 +100,12 @@
         "a": "No. {preparer} is a tax preparer with an IRS Preparer Tax Identification Number (PTIN). If your situation calls for a CPA or an attorney, we'll tell you."
       },
       {
-        "q": "What should I bring?",
-        "a": "A photo ID; Social Security cards or ITINs for everyone on the return; your W-2s and 1099s; last year's return if you have it; and any forms for mortgage interest, tuition, or childcare costs. Bring your bank details if you want direct deposit. Not sure? Call and we'll go through it with you."
+        "q": "What documents will I need?",
+        "a": "A photo ID; Social Security cards or ITINs for everyone on the return; your W-2s and 1099s; last year's return if you have it; and any forms for mortgage interest, tuition, or childcare costs. Have your bank details ready if you want direct deposit. Not sure? Call and we'll go through it with you."
       },
       {
-        "q": "Can I do everything remotely?",
-        "a": "Yes, from anywhere in the US. You send your documents, we go over your return by phone or video, and you approve it before anything is filed."
+        "q": "Do I have to come to an office?",
+        "a": "No. We work remotely with clients anywhere in the US. You send your documents, we go over your return by phone or video, and you approve it before anything is filed."
       },
       {
         "q": "How much does it cost?",
@@ -128,7 +128,7 @@
     "textNote": "Calls and texts welcome",
     "email": "Email",
     "location": "Location",
-    "byAppointment": "{city}, {state} · by appointment",
+    "byAppointment": "{city}, {state} · remote appointments",
     "remoteNote": "Remote clients welcome anywhere in the US",
     "hours": "Hours",
     "languages": "Languages",

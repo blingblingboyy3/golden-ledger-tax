@@ -410,7 +410,7 @@ def home(c, langs):
     <div class="wrap">
       <p class="kicker">{hw_kicker}</p>
       <h2 id="how-title">{hw_title}</h2>
-      <div class="modes"><span>{in_person}</span><span>{remote}</span></div>
+      <div class="modes"><span>{local}</span><span>{remote}</span></div>
       <ol class="steps">{steps}</ol>
     </div>
   </section>
@@ -479,7 +479,7 @@ def home(c, langs):
         tel=TEL, call=t(h["call"]), text_btn=text_btn, phone=esc(B["phone"]),
         form_top=booking_form(c, "top"), form_bottom=booking_form(c, "bottom"),
         s_kicker=t(s["kicker"]), s_title=t(s["title"]), s_intro=t(s["intro"]), s_cta=t(s["cta"]), rows="".join(rows),
-        hw_kicker=t(hw["kicker"]), hw_title=t(hw["title"]), in_person=t(hw["inPerson"]),
+        hw_kicker=t(hw["kicker"]), hw_title=t(hw["title"]), local=t(hw["local"]),
         remote=t(hw["remote"]), steps=steps,
         portrait=portrait, ab_kicker=t(ab["kicker"]), ab_title=t(ab["title"]),
         about_paras=about_paras, badge=t(ab["badge"]),
