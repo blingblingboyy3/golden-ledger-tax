@@ -5,7 +5,7 @@
   "htmlLang": "en-US",
   "meta": {
     "title": "Tax Preparer in Allentown, PA | {name}",
-    "description": "Individual and business tax preparation in Allentown and the Lehigh Valley, plus remote filing anywhere in the US. ITIN help and tax planning. Call {phone} to book."
+    "description": "Tax preparation in Allentown and the Lehigh Valley, or remote anywhere in the US. Individual, business, and ITIN help. Call {phone} for a free quote."
   },
   "nav": {
     "services": "Services",
@@ -18,14 +18,14 @@
   "hero": {
     "eyebrow": "{city}, {state} · and remote nationwide",
     "title": "Tax preparation in Allentown, handled with care.",
-    "lede": "Individual and business returns, ITIN help, and tax planning. Meet in person in the Lehigh Valley, or send your documents from anywhere in the US.",
+    "lede": "Individual and business returns, ITIN help, and tax planning. Meet in person in the Lehigh Valley, or send your documents from anywhere in the US. Quotes are free.",
     "call": "Call {phone}",
     "text": "Text us"
   },
   "form": {
     "title": "Book your tax appointment",
     "titleBottom": "Ready when you are",
-    "intro": "Send this and we'll call or text to set a time.",
+    "intro": "Get a free quote. Send this and we'll call or text to set a time.",
     "name": "Your name",
     "phone": "Phone",
     "email": "Email",
@@ -51,8 +51,9 @@
   "services": {
     "kicker": "Services",
     "title": "What we can help with",
-    "intro": "Your price depends on your tax situation and the forms your return needs. We'll go over it with you before anything is filed.",
-    "quote": "Call for a quote",
+    "intro": "Every return starts with a free quote. Your price depends on your tax situation and the forms your return needs. We'll go over it with you before anything is filed.",
+    "quote": "Free quote",
+    "cta": "Get a free quote",
     "from": "From"
   },
   "how": {
@@ -108,7 +109,7 @@
       },
       {
         "q": "How much does it cost?",
-        "a": "It depends on your tax situation and how many forms your return needs, so we can't give one flat price. Once we've looked at your documents, we'll go over the price with you before anything is filed."
+        "a": "Getting a quote is free. The price depends on your tax situation and how many forms your return needs, so we can't give one flat price. Once we've looked at your documents, we'll go over the price with you before anything is filed."
       },
       {
         "q": "Can you help me get an ITIN?",

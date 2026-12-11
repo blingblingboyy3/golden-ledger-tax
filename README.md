@@ -17,7 +17,7 @@ plain HTML in `dist/`.
 Common changes in `site.config.json`:
 
 - **Add a price:** set `"startingPrice": "$150"` on a service. It shows as "From $150".
-  Leave it `""` to show "Call for a quote".
+  Leave it `""` to show "Free quote".
 - **Show the street address and map pin:** fill in `address` and set
   `"showStreetAddress": true`. While it's `false`, the site shows
   "Allentown, PA · by appointment" and a map of Allentown.

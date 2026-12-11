@@ -209,3 +209,6 @@ p { margin: 0 0 1em; }
 /* Privacy page */
 .prose h2 { font-size: 1.3rem; margin-top: 1.6em; }
 .site-footer a { color: #D9E0DB; }
+
+/* Free quote button under the services list */
+.ledger__cta { margin: 24px 0 0; }

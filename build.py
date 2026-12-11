@@ -6,6 +6,7 @@ and writes plain HTML. Standard library only; works on Python 3.8+.
 
     python3 build.py
 """
+import hashlib
 import html
 import json
 import os
@@ -44,6 +45,12 @@ for _k, _rule in _ID_RULES.items():
     if _v and not re.fullmatch(_rule, _v):
         raise SystemExit("site.config.json tracking.{} looks wrong: {!r}".format(_k, _v))
 PREVIEW_ATTR = ' data-preview="1"' if PREVIEW else ""
+
+
+def asset(name):
+    """Link to a file in public/ with a version tag, so browsers fetch it again when it changes."""
+    tag = hashlib.sha256((ROOT / "public" / name).read_bytes()).hexdigest()[:8]
+    return "{}/{}?v={}".format(BASE, name, tag)
 
 
 def href(path):
@@ -258,7 +265,7 @@ def head(c, langs, title, description, path, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Public+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="{base}/styles.css">
+<link rel="stylesheet" href="{css}">
 {extra}
 {tags}
 <!-- Other tags: paste them into tracking/head.html. -->
@@ -266,7 +273,7 @@ def head(c, langs, title, description, path, extra=""):
 </head>""".format(
         htmllang=esc(c["htmlLang"]), title=esc(title), desc=esc(description),
         canon=esc(SITE["url"].rstrip("/") + path), alts=alts, extra=extra,
-        tags=tracking_tags(), tracking="" if PREVIEW else read_partial("head.html"), base=BASE,
+        tags=tracking_tags(), tracking="" if PREVIEW else read_partial("head.html"), base=BASE, css=asset("styles.css"),
     )
 
 
@@ -334,7 +341,7 @@ def home(c, langs):
     for svc in CFG["services"]:
         price = svc.get("startingPrice")
         price_html = ('<span class="ledger__price"><small>{}</small> {}</span>'.format(t(s["from"]), esc(price))
-                      if price else '<span class="ledger__price ledger__price--quote">{}</span>'.format(t(s["quote"])))
+                      if price else '<a class="ledger__price ledger__price--quote" href="#book-top">{}</a>'.format(t(s["quote"])))
         rows.append("""<li class="ledger__row">
   <div class="ledger__line"><h3>{name}</h3><span class="ledger__dots" aria-hidden="true"></span>{price}</div>
   <p>{desc}</p>
@@ -395,6 +402,7 @@ def home(c, langs):
       <h2 id="services-title">{s_title}</h2>
       <p class="section__intro">{s_intro}</p>
       <ul class="ledger">{rows}</ul>
+      <p class="ledger__cta"><a class="btn btn--brass" href="#book-top">{s_cta}</a></p>
     </div>
   </section>
 
@@ -461,16 +469,16 @@ def home(c, langs):
   <a class="btn btn--ink" href="{tel}" data-track="call_click">{mb_call}</a>
   <a class="btn btn--brass" href="#book-top">{mb_book}</a>
 </div>
-<script src="{base}/main.js" defer></script>
+<script src="{js}" defer></script>
 </body>
 </html>
 """.format(
-        tracking_body=read_partial("body-start.html"), base=BASE, preview=PREVIEW_ATTR,
+        tracking_body=read_partial("body-start.html"), js=asset("main.js"), preview=PREVIEW_ATTR,
         header=header(c, langs),
         eyebrow=t(h["eyebrow"]), h_title=t(h["title"]), lede=t(h["lede"]),
         tel=TEL, call=t(h["call"]), text_btn=text_btn, phone=esc(B["phone"]),
         form_top=booking_form(c, "top"), form_bottom=booking_form(c, "bottom"),
-        s_kicker=t(s["kicker"]), s_title=t(s["title"]), s_intro=t(s["intro"]), rows="".join(rows),
+        s_kicker=t(s["kicker"]), s_title=t(s["title"]), s_intro=t(s["intro"]), s_cta=t(s["cta"]), rows="".join(rows),
         hw_kicker=t(hw["kicker"]), hw_title=t(hw["title"]), in_person=t(hw["inPerson"]),
         remote=t(hw["remote"]), steps=steps,
         portrait=portrait, ab_kicker=t(ab["kicker"]), ab_title=t(ab["title"]),
@@ -510,12 +518,12 @@ def thanks(c, langs):
 {footer}
 <!-- Ad conversion tracking: this page loads only after a form is sent, so use its URL (/thanks/) as your conversion goal. -->
 {conversion}
-<script src="{base}/main.js" defer></script>
+<script src="{js}" defer></script>
 </body>
 </html>
 """.format(tracking_body=read_partial("body-start.html"), header=header(c, langs, home_links=False),
            title=t(th["title"]), body=t(th["body"]), tel=TEL, call=t(c["hero"]["call"]),
-           home=href(lang_path(c["code"])), base=BASE, preview=PREVIEW_ATTR, back=t(th["back"]), footer=footer(c),
+           home=href(lang_path(c["code"])), js=asset("main.js"), preview=PREVIEW_ATTR, back=t(th["back"]), footer=footer(c),
            conversion="" if PREVIEW else read_partial("thanks-conversion.html"))
 
 
@@ -535,12 +543,12 @@ def privacy(c, langs):
   </div>
 </main>
 {footer}
-<script src="{base}/main.js" defer></script>
+<script src="{js}" defer></script>
 </body>
 </html>
 """.format(preview=PREVIEW_ATTR, header=header(c, langs, home_links=False), title=t(pv["title"]),
            updated=esc(fill(pv["updated"]).replace("{date}", datetime.date.today().strftime("%B %Y"))),
-           secs=secs, footer=footer(c), base=BASE)
+           secs=secs, footer=footer(c), js=asset("main.js"))
 
 
 def main():
