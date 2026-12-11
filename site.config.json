@@ -3,7 +3,7 @@
 
   "business": {
     "name": "Golden Ledger Tax",
-    "preparerName": "Juan Molina",
+    "preparerName": "Juan Carlos Molina",
     "preparerPhoto": "",
     "phone": "484-505-6059",
     "acceptsTexts": true,
@@ -22,7 +22,7 @@
     "serviceArea": ["Allentown", "Bethlehem", "Easton", "Whitehall", "Emmaus", "the Lehigh Valley"],
     "remoteNationwide": true,
 
-    "hours": { "en": "By appointment" },
+    "hours": { "en": "Available 24/7 during tax season, by appointment" },
     "languagesSpoken": ["English"],
     "googleReviewUrl": ""
   },

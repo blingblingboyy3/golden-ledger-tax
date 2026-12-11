@@ -51,7 +51,7 @@
   "services": {
     "kicker": "Services",
     "title": "What we can help with",
-    "intro": "You'll know the price before any work begins.",
+    "intro": "Your price depends on your tax situation and the forms your return needs. We'll go over it with you before anything is filed.",
     "quote": "Call for a quote",
     "from": "From"
   },
@@ -108,7 +108,7 @@
       },
       {
         "q": "How much does it cost?",
-        "a": "It depends on your return. We'll tell you the price before we start, so there are no surprises."
+        "a": "It depends on your tax situation and how many forms your return needs, so we can't give one flat price. Once we've looked at your documents, we'll go over the price with you before anything is filed."
       },
       {
         "q": "Can you help me get an ITIN?",

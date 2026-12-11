@@ -347,7 +347,7 @@ def home(c, langs):
         portrait = '<img class="portrait" src="{}" alt="{}" width="320" height="400" loading="lazy">'.format(
             esc(B["preparerPhoto"]), esc(B["preparerName"]))
     else:
-        initials = "".join(p[0] for p in B["preparerName"].split()[:2])
+        initials = "".join(p[0] for p in (B["preparerName"].split()[:1] + B["preparerName"].split()[1:][-1:]))
         portrait = '<div class="portrait portrait--empty" aria-hidden="true"><span>{}</span></div>'.format(esc(initials))
     about_paras = "".join("<p>{}</p>".format(t(p)) for p in ab["paras"])
 
