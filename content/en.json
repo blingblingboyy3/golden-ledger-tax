@@ -1,7 +1,7 @@
 {
   "_readme": "Page wording in English. The Spanish version is content/es.json; update both files together and keep the keys the same. Words in {braces} are filled in from site.config.json.",
   "code": "en",
-  "short": "EN",
+  "languageName": "English",
   "htmlLang": "en-US",
   "meta": {
     "title": "Tax Preparer in Allentown, PA | {name}",

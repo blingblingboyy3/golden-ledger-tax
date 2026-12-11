@@ -1,7 +1,7 @@
 {
   "_readme": "Page wording in Spanish (formal 'usted'). Keep the same keys as en.json, and update both files together. Words in {braces} are filled in from site.config.json. Don't use certificado, licenciado or contador for Juan, and don't promise refunds.",
   "code": "es",
-  "short": "ES",
+  "languageName": "Español",
   "htmlLang": "es-US",
   "names": {
     "English": "Inglés",

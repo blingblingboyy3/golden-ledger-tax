@@ -30,8 +30,8 @@ Common changes in `site.config.json`:
 
 ## Spanish and English
 
-The English page is at `/` and the Spanish page is at `/es/`, with an EN | ES
-toggle in the header. When you change wording:
+The English page is at `/` and the Spanish page is at `/es/`, with an
+Español / English button in the header. When you change wording:
 
 - Page wording: edit both `content/en.json` and `content/es.json`.
 - Services and hours in `site.config.json`: edit both `"en"` and `"es"`. If `"es"`

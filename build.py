@@ -170,16 +170,15 @@ def booking_form(c, placement):
 
 
 def lang_toggle(langs, current, label="Language"):
-    if len(langs) < 2:
+    """A button for each other language, named in that language (for example "Español")."""
+    others = [c for c in langs if c["code"] != current]
+    if not others:
         return ""
-    links = []
-    for c in langs:
-        if c["code"] == current:
-            links.append('<span aria-current="true">{}</span>'.format(esc(c["short"])))
-        else:
-            links.append('<a href="{}" hreflang="{}" lang="{}">{}</a>'.format(
-                href(lang_path(c["code"])), c["code"], c["code"], esc(c["short"])))
-    return '<nav class="langs" aria-label="{}">{}</nav>'.format(label, " ".join(links))
+    globe = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">'
+             '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>')
+    links = "".join('<a href="{}" hreflang="{}" lang="{}">{}{}</a>'.format(
+        href(lang_path(c["code"])), c["code"], c["code"], globe, esc(c["languageName"])) for c in others)
+    return '<nav class="langs" aria-label="{}">{}</nav>'.format(label, links)
 
 
 def schema(c, faq_items):
