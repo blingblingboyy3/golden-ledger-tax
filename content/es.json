@@ -1,0 +1,186 @@
+{
+  "_readme": "Page wording in Spanish (formal 'usted'). Keep the same keys as en.json, and update both files together. Words in {braces} are filled in from site.config.json. Don't use certificado, licenciado or contador for Juan, and don't promise refunds.",
+  "code": "es",
+  "short": "ES",
+  "htmlLang": "es-US",
+  "names": {
+    "English": "Inglés",
+    "Spanish": "Español",
+    "the Lehigh Valley": "el Lehigh Valley"
+  },
+  "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  "meta": {
+    "title": "Preparador de impuestos en Allentown, PA | {name}",
+    "description": "Preparación de impuestos a distancia en Allentown, el Lehigh Valley y todo EE. UU. Personas, negocios e ITIN. Cotización gratis: {phone}."
+  },
+  "nav": {
+    "services": "Servicios",
+    "how": "Cómo funciona",
+    "about": "Acerca de",
+    "faq": "Preguntas",
+    "contact": "Contacto",
+    "skip": "Ir al formulario de citas",
+    "mainLabel": "Principal",
+    "languageLabel": "Idioma",
+    "homeLabel": "inicio"
+  },
+  "hero": {
+    "eyebrow": "{city}, {state} · y a distancia en todo el país",
+    "title": "Sus impuestos en Allentown, hechos con cuidado.",
+    "lede": "Impuestos personales y de negocios, ITIN y planificación. Todo desde su casa, en español o inglés, en todo EE. UU. La cotización es gratis.",
+    "call": "Llame: {phone}",
+    "text": "Mensaje"
+  },
+  "form": {
+    "title": "Haga su cita de impuestos",
+    "titleBottom": "Cuando usted quiera",
+    "intro": "Reciba una cotización gratis. Envíe esto y le llamaremos o escribiremos para fijar la hora.",
+    "name": "Su nombre",
+    "phone": "Teléfono",
+    "email": "Correo electrónico",
+    "returnType": "Tipo de declaración",
+    "returnOptions": [
+      "Personal / familiar",
+      "Trabajo por cuenta propia o negocio",
+      "Solicitud de ITIN",
+      "Planificación o una pregunta",
+      "Todavía no sé"
+    ],
+    "choose": "Elija una opción",
+    "contactTime": "Mejor hora para llamarle",
+    "timeOptions": [
+      "Mañana",
+      "Tarde",
+      "Noche",
+      "A cualquier hora"
+    ],
+    "submit": "Solicitar mi cita",
+    "privacy": "Solo usamos estos datos para comunicarnos con usted sobre su cita."
+  },
+  "services": {
+    "kicker": "Servicios",
+    "title": "En qué le podemos ayudar",
+    "intro": "Toda declaración empieza con una cotización gratis. El precio depende de su situación y de los formularios que necesite su declaración. Lo revisaremos con usted antes de presentar nada.",
+    "quote": "Cotización gratis",
+    "cta": "Pida su cotización gratis",
+    "from": "Desde"
+  },
+  "how": {
+    "kicker": "Cómo funciona",
+    "title": "Tres pasos, todo desde su casa",
+    "steps": [
+      {
+        "title": "Haga su cita",
+        "body": "Llame, mande un mensaje o envíe el formulario. Nos comunicaremos con usted a la hora que le convenga."
+      },
+      {
+        "title": "Envíe sus documentos",
+        "body": "No tiene que ir a ninguna oficina. Le diremos qué necesitamos y cómo enviarlo de forma segura."
+      },
+      {
+        "title": "Revise y presente",
+        "body": "Revisamos la declaración con usted y contestamos sus preguntas. No se presenta nada hasta que usted lo apruebe."
+      }
+    ],
+    "local": "Desde {city}, {state}",
+    "remote": "A distancia en todo EE. UU."
+  },
+  "about": {
+    "kicker": "Acerca de",
+    "title": "Conozca a {preparer}",
+    "paras": [
+      "{preparer} prepara declaraciones de impuestos personales y de negocios para clientes en {city}, en todo el Lehigh Valley y en cualquier parte de EE. UU., siempre a distancia. Tiene 3 años de experiencia y atiende en español e inglés.",
+      "Cuenta con un número de identificación de preparador de impuestos (PTIN) del IRS, que es obligatorio para todo preparador que cobra por su trabajo. En {name}, la persona que prepara su declaración es la misma que contesta sus preguntas."
+    ],
+    "badge": "Preparador con PTIN del IRS"
+  },
+  "reviews": {
+    "kicker": "Reseñas",
+    "title": "Lo que dicen los clientes",
+    "empty": "Somos un negocio nuevo y apenas empezamos a reunir reseñas. Preferimos mostrarle opiniones reales antes que inventarlas.",
+    "cta": "¿Ya trabajó con nosotros? Deje una reseña en Google"
+  },
+  "faq": {
+    "kicker": "Preguntas",
+    "title": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿Es usted contador público (CPA)?",
+        "a": "No. {preparer} es preparador de impuestos con un número de identificación de preparador (PTIN) del IRS. Si su caso necesita un CPA o un abogado, se lo diremos."
+      },
+      {
+        "q": "¿Qué documentos voy a necesitar?",
+        "a": "Una identificación con foto; las tarjetas de Seguro Social o los ITIN de todas las personas en la declaración; sus formularios W-2 y 1099; la declaración del año pasado, si la tiene; y los formularios de intereses hipotecarios, matrícula o cuidado de niños. Si quiere depósito directo, tenga a la mano los datos de su banco. ¿Tiene dudas? Llámenos y lo revisamos juntos."
+      },
+      {
+        "q": "¿Tengo que ir a una oficina?",
+        "a": "No. Trabajamos a distancia con clientes en cualquier parte de EE. UU. Usted envía sus documentos, revisamos la declaración por teléfono o video, y usted la aprueba antes de que se presente."
+      },
+      {
+        "q": "¿Cuánto cuesta?",
+        "a": "La cotización es gratis. El precio depende de su situación y de cuántos formularios necesite su declaración, así que no podemos dar un precio único. Después de ver sus documentos, revisaremos el precio con usted antes de presentar nada."
+      },
+      {
+        "q": "¿Me pueden ayudar a sacar un ITIN?",
+        "a": "Sí. Le ayudamos a preparar el Formulario W-7 y le explicamos qué documentos de identidad tiene que enviar."
+      },
+      {
+        "q": "¿Cuándo recibiré mi reembolso?",
+        "a": "La fecha del reembolso la deciden el IRS y su estado, no nosotros. El IRS dice que la mayoría de las declaraciones electrónicas con depósito directo se procesan en menos de 21 días. No podemos prometer ninguna cantidad, pero nos aseguraremos de que su declaración sea correcta."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "Contacto",
+    "title": "Comuníquese con nosotros",
+    "phone": "Teléfono",
+    "textNote": "Puede llamar o mandar mensaje de texto",
+    "email": "Correo electrónico",
+    "location": "Ubicación",
+    "byAppointment": "{city}, {state} · citas a distancia",
+    "remoteNote": "Atendemos a distancia en todo EE. UU.",
+    "hours": "Horario",
+    "languages": "Idiomas",
+    "mapTitle": "Mapa de {where}"
+  },
+  "mobileBar": {
+    "call": "Llamar",
+    "book": "Hacer una cita"
+  },
+  "footer": {
+    "disclaimer": "{name} es un servicio de preparación de impuestos. {preparer} tiene un PTIN del IRS y no es contador público (CPA) ni abogado.",
+    "rights": "Todos los derechos reservados.",
+    "privacy": "Privacidad"
+  },
+  "thanks": {
+    "title": "Gracias, recibimos su solicitud",
+    "body": "Le llamaremos o le mandaremos un mensaje a la hora que eligió para fijar su cita. ¿Nos necesita antes?",
+    "back": "Volver a la página principal"
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: {date}",
+    "sections": [
+      {
+        "h": "Qué datos recibimos",
+        "p": "Cuando envía el formulario de citas, recibimos su nombre, teléfono, correo electrónico, el tipo de declaración que necesita y la mejor hora para llamarle. También registramos qué anuncio o sitio web lo trajo aquí, para saber qué publicidad funciona."
+      },
+      {
+        "h": "Cómo los usamos",
+        "p": "Usamos sus datos solo para comunicarnos con usted sobre su cita y para darle los servicios que pida. No vendemos sus datos."
+      },
+      {
+        "h": "Estadísticas y publicidad",
+        "p": "Este sitio puede usar herramientas de Google Analytics, Google Ads y Meta (Facebook), que usan cookies para medir las visitas y el resultado de nuestros anuncios. Puede limitarlo en la configuración de su navegador, en la configuración de anuncios de Google (adssettings.google.com) y en las preferencias de anuncios de Facebook."
+      },
+      {
+        "h": "Sus documentos de impuestos",
+        "p": "Los documentos que nos envíe para preparar sus impuestos se usan solo para preparar su declaración."
+      },
+      {
+        "h": "Contacto",
+        "p": "¿Tiene preguntas sobre esta política? Llame al {phone}."
+      }
+    ]
+  }
+}

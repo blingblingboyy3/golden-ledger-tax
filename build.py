@@ -6,6 +6,7 @@ and writes plain HTML. Standard library only; works on Python 3.8+.
 
     python3 build.py
 """
+import datetime
 import hashlib
 import html
 import json
@@ -90,6 +91,18 @@ def t(text):
     return esc(fill(text))
 
 
+def local_name(c, word):
+    """Translate a config word such as "Spanish" using the "names" list in content/<lang>.json."""
+    return c.get("names", {}).get(word, word)
+
+
+def month_year(c):
+    today = datetime.date.today()
+    if c.get("months"):
+        return "{} de {}".format(c["months"][today.month - 1], today.year)
+    return today.strftime("%B %Y")
+
+
 def lang_path(code):
     return "/" if code == DEFAULT_LANG else "/{}/".format(code)
 
@@ -156,7 +169,7 @@ def booking_form(c, placement):
     )
 
 
-def lang_toggle(langs, current):
+def lang_toggle(langs, current, label="Language"):
     if len(langs) < 2:
         return ""
     links = []
@@ -166,7 +179,7 @@ def lang_toggle(langs, current):
         else:
             links.append('<a href="{}" hreflang="{}" lang="{}">{}</a>'.format(
                 href(lang_path(c["code"])), c["code"], c["code"], esc(c["short"])))
-    return '<nav class="langs" aria-label="Language">{}</nav>'.format(" ".join(links))
+    return '<nav class="langs" aria-label="{}">{}</nav>'.format(label, " ".join(links))
 
 
 def schema(c, faq_items):
@@ -246,7 +259,7 @@ def head(c, langs, title, description, path, extra=""):
     if PREVIEW and "noindex" not in extra:
         extra += '<meta name="robots" content="noindex">'
     alts = "".join('<link rel="alternate" hreflang="{}" href="{}">'.format(
-        x["code"], SITE["url"].rstrip("/") + lang_path(x["code"])) for x in langs) if len(langs) > 1 else ""
+        x["code"], SITE["url"].rstrip("/") + lang_path(x["code"]) + path[len(lang_path(c["code"])):]) for x in langs) if len(langs) > 1 else ""
     return """<!doctype html>
 <html lang="{htmllang}">
 <head>
@@ -277,7 +290,7 @@ def head(c, langs, title, description, path, extra=""):
     )
 
 
-def logo(home="/"):
+def logo(home="/", label="home"):
     # "Golden Ledger Tax" -> Golden <em>Ledger</em> <small>Tax</small>
     w = B["name"].split()
     if len(w) >= 3:
@@ -286,20 +299,20 @@ def logo(home="/"):
         word = "{} <em>{}</em>".format(esc(w[0]), esc(w[1]))
     else:
         word = esc(B["name"])
-    return ('<a class="logo" href="{}" aria-label="{} home">'
+    return ('<a class="logo" href="{}" aria-label="{} {}">'
             '<svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="3" fill="#123B2E"/>'
             '<path d="M7 11h18M7 16h18M7 21h18" stroke="#2E5A4A" stroke-width="1"/>'
             '<path d="M20 6v20" stroke="#B8892B" stroke-width="2"/></svg>'
-            '<span>{}</span></a>').format(home, esc(B["name"]), word)
+            '<span>{}</span></a>').format(home, esc(B["name"]), label, word)
 
 
 def header(c, langs, home_links=True):
     n = c["nav"]
     nav = ""
     if home_links:
-        nav = ('<nav class="nav" aria-label="Main"><a href="#services">{}</a><a href="#how">{}</a>'
+        nav = ('<nav class="nav" aria-label="{}"><a href="#services">{}</a><a href="#how">{}</a>'
                '<a href="#about">{}</a><a href="#faq">{}</a><a href="#contact">{}</a></nav>').format(
-            t(n["services"]), t(n["how"]), t(n["about"]), t(n["faq"]), t(n["contact"]))
+            esc(n.get("mainLabel", "Main")), t(n["services"]), t(n["how"]), t(n["about"]), t(n["faq"]), t(n["contact"]))
     return """<a class="skip" href="#book-top">{skip}</a>
 <header class="site-header">
   <div class="wrap site-header__in">
@@ -310,13 +323,12 @@ def header(c, langs, home_links=True):
       <a class="header-call" href="{tel}" data-track="call_click">{phone}</a>
     </div>
   </div>
-</header>""".format(skip=t(n["skip"]), logo=logo(href(lang_path(c["code"]))), nav=nav, langs=lang_toggle(langs, c["code"]),
+</header>""".format(skip=t(n["skip"]), logo=logo(href(lang_path(c["code"])), esc(n.get("homeLabel", "home"))), nav=nav, langs=lang_toggle(langs, c["code"], esc(n.get("languageLabel", "Language"))),
                      tel=TEL, phone=esc(B["phone"]))
 
 
 def footer(c):
     f = c["footer"]
-    import datetime
     return """<footer class="site-footer">
   <div class="wrap">
     <p class="site-footer__name">{name}</p>
@@ -372,9 +384,9 @@ def home(c, langs):
     email_row = ('<div><dt>{}</dt><dd><a href="mailto:{e}">{e}</a></dd></div>'.format(t(ct["email"]), e=esc(B["email"]))
                  if B.get("email") else "")
     mq = map_query()
-    map_src = "https://www.google.com/maps?q={}&output=embed".format(quote_plus(mq))
+    map_src = "https://www.google.com/maps?q={}&hl={}&output=embed".format(quote_plus(mq), code)
 
-    area = ", ".join(B["serviceArea"])
+    area = ", ".join(local_name(c, x) for x in B["serviceArea"])
 
     body = """
 <body{preview}>
@@ -490,7 +502,7 @@ def home(c, langs):
         email_row=email_row, ct_location=t(ct["location"]), where=where,
         remote_note=t(ct["remoteNote"]) if B.get("remoteNationwide") else "",
         area=esc(area), ct_hours=t(ct["hours"]), hours=esc(loc(B["hours"], code)),
-        ct_langs=t(ct["languages"]), langs_spoken=esc(", ".join(B["languagesSpoken"])),
+        ct_langs=t(ct["languages"]), langs_spoken=esc(", ".join(local_name(c, x) for x in B["languagesSpoken"])),
         map_title=esc(fill(ct["mapTitle"]).replace("{where}", mq)), map_src=esc(map_src),
         footer=footer(c), mb_call=t(c["mobileBar"]["call"]), mb_book=t(c["mobileBar"]["book"]),
     )
@@ -529,7 +541,6 @@ def thanks(c, langs):
 
 def privacy(c, langs):
     pv = c["privacy"]
-    import datetime
     path = lang_path(c["code"]) + "privacy/"
     secs = "".join("<h2>{}</h2><p>{}</p>".format(t(x["h"]), t(x["p"])) for x in pv["sections"])
     return head(c, langs, fill(pv["title"]) + " | " + B["name"], fill(pv["title"]), path) + """
@@ -547,7 +558,7 @@ def privacy(c, langs):
 </body>
 </html>
 """.format(preview=PREVIEW_ATTR, header=header(c, langs, home_links=False), title=t(pv["title"]),
-           updated=esc(fill(pv["updated"]).replace("{date}", datetime.date.today().strftime("%B %Y"))),
+           updated=esc(fill(pv["updated"]).replace("{date}", month_year(c))),
            secs=secs, footer=footer(c), js=asset("main.js"))
 
 

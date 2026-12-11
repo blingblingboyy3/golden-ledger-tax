@@ -22,35 +22,35 @@
     "serviceArea": ["Allentown", "Bethlehem", "Easton", "Whitehall", "Emmaus", "the Lehigh Valley"],
     "remoteNationwide": true,
 
-    "hours": { "en": "Available 24/7 during tax season, by appointment" },
+    "hours": { "en": "Available 24/7 during tax season, by appointment", "es": "Disponible 24/7 en temporada de impuestos, con cita" },
     "languagesSpoken": ["English", "Spanish"],
     "googleReviewUrl": ""
   },
 
   "services": [
     {
-      "name": { "en": "Individual tax returns" },
-      "description": { "en": "Federal and state returns for individuals and families: W-2 income, dependents, education costs, and more." },
+      "name": { "en": "Individual tax returns", "es": "Impuestos personales" },
+      "description": { "en": "Federal and state returns for individuals and families: W-2 income, dependents, education costs, and more.", "es": "Declaraciones federales y estatales para personas y familias: ingresos W-2, dependientes, gastos de estudios y más." },
       "startingPrice": ""
     },
     {
-      "name": { "en": "Business tax returns" },
-      "description": { "en": "For self-employed workers, gig and contract workers, and small businesses." },
+      "name": { "en": "Business tax returns", "es": "Impuestos de negocios" },
+      "description": { "en": "For self-employed workers, gig and contract workers, and small businesses.", "es": "Para quienes trabajan por cuenta propia o por contrato, y para negocios pequeños." },
       "startingPrice": ""
     },
     {
-      "name": { "en": "ITIN assistance" },
-      "description": { "en": "Help preparing your Form W-7 application and gathering the documents it needs." },
+      "name": { "en": "ITIN assistance", "es": "Ayuda con el ITIN" },
+      "description": { "en": "Help preparing your Form W-7 application and gathering the documents it needs.", "es": "Le ayudamos a preparar el Formulario W-7 y a reunir los documentos que pide." },
       "startingPrice": ""
     },
     {
-      "name": { "en": "Tax planning and consultation" },
-      "description": { "en": "New job, side business, or a big change coming? Talk it through with us and plan ahead." },
+      "name": { "en": "Tax planning and consultation", "es": "Planificación y consultas" },
+      "description": { "en": "New job, side business, or a big change coming? Talk it through with us and plan ahead.", "es": "¿Trabajo nuevo, negocio propio o un cambio importante? Hable con nosotros y planifique con tiempo." },
       "startingPrice": ""
     },
     {
-      "name": { "en": "Credits and deductions review" },
-      "description": { "en": "We go through your situation to find the credits and deductions you qualify for." },
+      "name": { "en": "Credits and deductions review", "es": "Revisión de créditos y deducciones" },
+      "description": { "en": "We go through your situation to find the credits and deductions you qualify for.", "es": "Revisamos su situación para encontrar los créditos y deducciones a los que tiene derecho." },
       "startingPrice": ""
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "_readme": "Page wording in English. To add Spanish, copy this file to content/es.json and translate the values (keep the keys). Words in {braces} are filled in from site.config.json.",
+  "_readme": "Page wording in English. The Spanish version is content/es.json; update both files together and keep the keys the same. Words in {braces} are filled in from site.config.json.",
   "code": "en",
   "short": "EN",
   "htmlLang": "en-US",

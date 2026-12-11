@@ -25,18 +25,19 @@ Common changes in `site.config.json`:
   and set `"preparerPhoto": "/juan.jpg"`.
 - **Reviews:** once there's a Google Business Profile, put its review link in
   `googleReviewUrl` to show a "Leave a review" button. Add real reviews only.
-- **Hours:** change `"hours": { "en": "Mon–Fri 9–6, Sat 10–2" }`.
+- **Hours:** change `"hours": { "en": "Mon–Fri 9–6", "es": "Lun–vie 9–6" }`.
 - **Your domain:** once connected, change `site.url` so Google gets the right links.
 
-## Adding Spanish
+## Spanish and English
 
-1. Copy `content/en.json` to `content/es.json`.
-2. Change `"code": "es"`, `"short": "ES"`, `"htmlLang": "es-US"` and translate every value.
-3. In `site.config.json`, add `"es": "..."` next to each `"en": "..."` (service names,
-   descriptions, hours).
+The English page is at `/` and the Spanish page is at `/es/`, with an EN | ES
+toggle in the header. When you change wording:
 
-The build then creates `/es/` with the EN | ES toggle in the header, the right
-`hreflang` tags, and a Spanish thank-you page. Nothing else to change.
+- Page wording: edit both `content/en.json` and `content/es.json`.
+- Services and hours in `site.config.json`: edit both `"en"` and `"es"`. If `"es"`
+  is missing, the Spanish page shows the English text.
+
+Use `/es/` as the link for Spanish ads.
 
 ## Preview on your computer
 
