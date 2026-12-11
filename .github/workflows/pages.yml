@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -31,5 +32,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      # GitHub can take a moment to list a new upload; deploying too soon fails with
+      # "No artifacts named github-pages were found".
+      - name: Wait for the upload to be listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq .total_count || echo 0)
+            echo "try $i: $n listed"
+            if [ "$n" -gt 0 ]; then sleep 5; exit 0; fi
+            sleep 4
+          done
+          echo "Upload was never listed"; exit 1
       - id: deployment
         uses: actions/deploy-pages@v5
